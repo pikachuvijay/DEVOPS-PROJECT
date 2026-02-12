@@ -1,3 +1,4 @@
+import React from 'react';
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -18,6 +19,25 @@ import RegisterPage from "@/pages/RegisterPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
+
+// Scroll to top on route change
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  React.useEffect(() => {
+    // Disable browser auto-restoration so our app controls scroll position
+    try {
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+    } catch (e) {
+      // noop
+    }
+
+    // Instantly jump to top on route change to avoid showing previous scroll position
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [pathname]);
+  return null;
+}
 
 // Layout wrapper that conditionally shows navbar/footer
 const Layout = ({ children }: { children: React.ReactNode }) => {
@@ -44,6 +64,8 @@ const App = () => (
             <Toaster />
             <Sonner />
             <BrowserRouter>
+              {/* Ensure the page scrolls to top on route change */}
+              <ScrollToTop />
               <Layout>
                 <Routes>
                   <Route path="/" element={<Home />} />

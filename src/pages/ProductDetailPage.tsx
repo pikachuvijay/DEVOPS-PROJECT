@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Heart, Minus, Plus, Star, ArrowLeft, ShoppingBag, Truck, RefreshCw, Shield, Check, ChevronRight } from 'lucide-react';
 import { getProductById, getTrendingProducts } from '@/data/products';
@@ -22,6 +22,17 @@ const ProductDetailPage = () => {
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState<'details' | 'reviews'>('details');
   const [addedToCart, setAddedToCart] = useState(false);
+
+  // When navigating between product detail pages (same component, different id),
+  // reset local UI state and scroll to top for a fresh view.
+  useEffect(() => {
+    setSelectedImage(0);
+    setSelectedSize(product?.sizes[0] || '');
+    setSelectedColor(product?.colors[0]?.name || '');
+    setQuantity(1);
+    setActiveTab('details');
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [id]);
 
   if (!product) {
     return (
